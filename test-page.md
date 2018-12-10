@@ -1,4 +1,4 @@
-[ToC]
+<!--[ToC]-->
 # The DOM Management Library
 <!-- newpage(Introduction) -->
 
