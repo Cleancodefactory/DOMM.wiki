@@ -170,7 +170,7 @@ var collection = new DOMMNodeCollection([new DOMMNode('<span>'),  new DOMMNode('
 
 The **DOMMNodeCollection** instances hold references to **Node** objects by definition. Typically, a collection may represent the child nodes of a particular node, or an arbitrary list of nodes resulting from a query on the **document**. It is reasonable for the **DOMMNodeCollection** class to have methods for generating node subsets from the original collection, based on some rule. The following methods can be used to perform such filtering:
 
-* `filter(selector {string}): {DOMMNodeCollection}` : Performs filtering, by using an input [css selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) string. The function performs similarly to the `Element.querySelectorAll(...)` ([read more here](https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelectorAll)). The allowed selectors, are mentioned <strong style="color:red" >here (say something about the Sizzle library usage)</strong>.
+* `filter(selector {string}): {DOMMNodeCollection}` : Performs filtering, by using an input [css selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) string. The function performs similarly to the `Element.querySelectorAll(...)` ([read more here](https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelectorAll)). The allowed selectors, are mentioned here: [sizzle](https://sizzlejs.com/). We use sizzle as a selector library.
 
     ```javascript
     var dnc = new DOMMNodeCollection([new DOMMNode("<div>").classes("fe"), new DOMMNode("<div>").classes("se")]);
