@@ -101,7 +101,7 @@ Note: If a node/child of the removed node is saved in a variable, the variable w
     //Note: here the result is only the ChildB because it is closest to the parent. If the nearest is false the result will be both chilB and childOfChildB. Here childB is direct descendant and is on the first level. The childOfChildB is direct descendant of childB which, from parent's perspective is one level down -> second level. if childOfChildB has child it will be third level from the parent's node perspective and so on.
     ```  
 
-	* `selectNearest(selector {String}): {DOMMNodeCollection}` - Return the nearest elements in the current node that match the selector. The nearest means that it will return the nodes from the closest level of the tree. See the example below.
+    * `selectNearest(selector {String}): {DOMMNodeCollection}` - Return the nearest elements in the current node that match the selector. The nearest means that it will return the nodes from the closest level of the tree. See the example below.
 
     ```javascript
     var parent = new DOMMNode('<div>');
@@ -156,6 +156,7 @@ Note: If a node/child of the removed node is saved in a variable, the variable w
     ```javascript
     var dommNode = new DOMMNode('<div>');
     var simpleText = 'This is simple text.';
+    dommNode.text(simpleText);
     // => DOMMNode {_node: div}
     //      ...
     //      innerHTML: "This is simple text."

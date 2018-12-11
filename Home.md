@@ -35,6 +35,14 @@ Note: Missing the diamond brackets will execute the search/access (DOMM.select) 
 $$('<div>')//=> DOMMNodeCollection {0: div, _isImmutable: true, length: 1}
 ```
 
+If you want to use the single member of the collection as DOMMNode 
+
+```javascript
+$$('<div>').first();//=> DOMMNode {_node: div}
+//or
+$$('<div>').get(0);//=> DOMMNode {_node: div}
+```
+
 #### Searching Elements
 
 Searching for elements is done with a selector which can be used in a different way. Since the below selection is using sizzle, you can use different  selectors to access elements with specific classes, id-s and so on.
