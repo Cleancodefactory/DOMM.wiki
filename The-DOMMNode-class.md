@@ -673,31 +673,23 @@ Note: If a node/child of the removed node is saved in a variable, the variable w
 
 
 ### Styles
-* `styles(): {Object}` - Returns element's styles as an object.
+
+* `styles(styleKey {String}) : {String}`
 
     ```javascript
-    var stylesString = 'color:red; background-color: blue; display:block';
     var dommNode = new DOMMNode('<div>');
-    dommNode.styles(stylesString);
-    dommNode.styles(); // => Object {background-color: "blue", color: "red", display: "block", length: 3}
+    dommNode.styles('color', 'red'); 
+    dommNode.styles('color'); // 'red'
     ```
-
-	* `styles(styleKey {String}) : {TODO}`
-
-    ```javascript
-    var dommNode = new DOMMNode('<div>');
-    var stylesString = 'color:red; background-color: blue';
-    dommNode.styles(stylesString); // "<div style="background-color: blue; color: blue;"></div>"
-    dommNode.removeStyles('color', 'background-color'); // "<div></div>"
-    ```
-
-* `styles(styleKeyValuePair {String} | styleObj {Object})` - Sets style of the element. 
+ 
+* `styles(styleKeyValuePair {String, String} | styleObj {Object})` - Sets style of the element. 
 
     ```javascript
     var dommNode = new DOMMNode('<div>');
-    var stylesString = 'color:red; background-color: blue; display:block';
-    dommNode.styles(stylesString); 
-    dommNode.styles(); // => Object {background-color: "blue", color: "red", display: "block", length: 3}
+    dommNode.styles('background-color', blue); 
+    dommNode.styles('color', red); 
+    dommNode.styles('display', block); 
+    dommNode.styles(); // => Object {background-color: "blue", color: "red", display: "block"}
     // Set styles with an object passed as a parameter
     var newDommNode = new DOMMNode('<div>');
     var firstStyleValue = "blue";
@@ -707,8 +699,24 @@ Note: If a node/child of the removed node is saved in a variable, the variable w
         'color': secondStyleValue
     };
     newDommNode.styles(styleObj);
-    newDommNode.styles(); // => Object {background-color: "blue", color: "blue", length: 2}
+    newDommNode.styles(); // => Object {background-color: "blue", color: "blue"}
     ```
+
+* `styles(): {Object}` - Returns element's styles as an object.
+
+    ```javascript
+    var dommNode = new DOMMNode('<div>');
+    var firstStyleValue = "blue";
+    var secondStyleValue = "red";
+    var styleObj = {
+        'background-color': firstStyleValue,
+        'color': secondStyleValue
+    };
+    dommNode.styles(styleObj);
+    dommNode.styles(); // => Object {background-color: "blue", color: "red"}
+    ```
+
+    Note that the returned object is not a reference to the original DOMMNode style object. If you want to work directly with the returned object and apply changes to the actual DOMMNode style object you need to pass the object to the styles(styleKeyValuePair styleObj {Object}) overload
 
 * `getComputedStyles(input {String})` Returns an object that reports the values of all CSS properties of an element after applying active stylesheets and resolving any basic computation those values may contain. 
 
@@ -722,8 +730,7 @@ Note: If a node/child of the removed node is saved in a variable, the variable w
 
     ```javascript
     var dommNode = new DOMMNode('<div>');
-    var stylesString = 'color:red; background-color: blue';
-    dommNode.styles(stylesString); // "<div style="background-color: blue; color: blue;"></div>"
+    el.dommNode("color", "red").styles("font-size", "1.2em");
     dommNode.removeStyles(); // "<div></div>"
     ```
 
