@@ -5,7 +5,7 @@
 }
 -->
 
-# The DOMMNodeCollection Class
+<!-- # The DOMMNodeCollection Class -->
 
 <!-- newpage(Introduction) -->
 ## Introduction
