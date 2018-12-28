@@ -5,7 +5,7 @@
 }
 -->
 
-# The DOMMNode Class
+<!-- # The DOMMNode Class -->
 <!-- newpage(Introduction) -->
 
 Objects of the **DOMMNode** type serve as wrappers for the native DOM tree nodes, adding extra functionality and properties.
